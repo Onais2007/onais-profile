@@ -38,10 +38,25 @@ window.dash={colors:['#E07B5A','#D4CBBB','#B98A59','#97AD7A','#7FAEDF','#B27FA6'
 .bq-hint::before{content:"";width:18px;height:1px;background:var(--color-fg-muted)}
 /* القصة */
 .bq-story{display:grid;grid-template-columns:minmax(0,0.9fr) minmax(0,1.1fr);gap:var(--cds-gap-xl);align-items:start;margin-top:var(--cds-gap-lg)}
-.bq-steps{display:flex;flex-direction:column}
-.bq-step{min-height:86vh;display:flex;flex-direction:column;justify-content:center;opacity:.3;transition:opacity .45s}
+/* مسار المحطات: خط رأسي يمتلئ مع النزول، وعقدة مرقمة لكل محطة */
+.bq-steps{display:flex;flex-direction:column;position:relative;padding-inline-start:68px;counter-reset:st}
+.bq-steps::before,.bq-steps::after{content:"";position:absolute;inset-inline-start:24px;top:0;width:2px;border-radius:2px}
+.bq-steps::before{bottom:0;background:linear-gradient(to bottom,transparent,var(--color-border-line) 6%,var(--color-border-line) 94%,transparent)}
+.bq-steps::after{height:var(--rail,0px);background:linear-gradient(to bottom,transparent,var(--color-fg) 8vh);transition:height .7s cubic-bezier(.3,.7,.2,1)}
+.bq-step{min-height:70vh;display:flex;flex-direction:column;justify-content:center;position:relative;counter-increment:st;opacity:.38;transition:opacity .45s}
 .bq-step.active{opacity:1}
-.bq-step .card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg) var(--cds-pad-xl)}
+.bq-step::before{content:counter(st,arabic-indic);position:absolute;inset-inline-start:-68px;top:50%;width:48px;height:48px;margin-top:-24px;border-radius:50%;display:grid;place-items:center;background:var(--color-bg);border:2px solid var(--color-border-line);color:var(--color-fg-muted);font-family:var(--font-anthropic-serif),Tahoma,serif;font-size:21px;line-height:1;z-index:1;transition:background .4s,color .4s,border-color .4s,box-shadow .4s,transform .4s}
+.bq-step.done::before{border-color:var(--color-fg);color:var(--color-fg)}
+.bq-step.active::before{background:var(--color-fg);color:var(--color-bg);border-color:var(--color-fg);transform:scale(1.14);box-shadow:0 0 0 7px color-mix(in srgb,var(--color-fg) 14%,transparent)}
+.bq-step::after{content:"";position:absolute;inset-inline-start:-20px;top:50%;width:20px;height:2px;background:var(--color-border-line);transition:background .4s}
+.bq-step.active::after{background:var(--color-fg)}
+.bq-step .card{position:relative;overflow:hidden;background:transparent;border:1px solid transparent;border-radius:calc(var(--cds-radius) + 6px);padding:var(--cds-pad-lg) var(--cds-pad-xl);transition:background .45s,border-color .45s,box-shadow .45s}
+.bq-step.active .card{background:var(--color-panel);border-color:var(--color-border-line);box-shadow:0 22px 48px -28px rgba(0,0,0,.65)}
+.bq-step .card::after{content:counter(st,arabic-indic);position:absolute;inset-inline-end:16px;bottom:-40px;font-family:var(--font-anthropic-serif),Tahoma,serif;font-size:170px;line-height:1;color:var(--color-fg);opacity:0;transition:opacity .6s;pointer-events:none}
+.bq-step.active .card::after{opacity:.055}
+.bq-step .card > *{position:relative;z-index:1}
+.bq-who{font-size:clamp(17px,2vw,21px);margin:-6px 0 0;color:var(--color-fg-muted)}
+.bq-who b{color:var(--color-fg);font-weight:var(--cds-font-weight-medium)}
 .bq-step .k{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);letter-spacing:.04em;display:block;margin-bottom:6px}
 .bq-note{border-inline-start:3px solid var(--color-warn);padding-inline-start:10px;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin-top:var(--cds-gap-sm)}
 .bq-stage{position:sticky;top:3vh;height:94vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--cds-gap-sm)}
@@ -107,19 +122,23 @@ window.dash={colors:['#E07B5A','#D4CBBB','#B98A59','#97AD7A','#7FAEDF','#B27FA6'
   .bq-story{grid-template-columns:1fr}
   .bq-stage{order:-1;top:0;height:56vh;z-index:2;background:var(--color-bg);padding-block:6px}
   .bq-vz{min-height:260px}
-  .bq-step{min-height:72vh}
+  .bq-step{min-height:66vh}
   .bq-step .card{padding:var(--cds-pad-md) var(--cds-pad-lg)}
+  .bq-steps{padding-inline-start:0}
+  .bq-steps::before,.bq-steps::after,.bq-step::before,.bq-step::after{display:none}
+  .bq-step .card::after{font-size:120px;bottom:-28px}
 }
 @media (prefers-reduced-motion:reduce){.bq-step{transition:none}}
-@media print{.bq-story{display:block}.bq-stage{position:static;height:auto}.bq-stage .off{display:block}.bq-step{min-height:0;opacity:1;margin-bottom:12px}.bq-tools,.bq-prog,.bq-hint{display:none}}
+@media print{.bq-story{display:block}.bq-stage{position:static;height:auto}.bq-stage .off{display:block}.bq-step{min-height:0;opacity:1;margin-bottom:12px}.bq-steps::after{display:none}.bq-tools,.bq-prog,.bq-hint{display:none}}
 </style>
 
 <div class="bq" lang="ar" dir="rtl">
 
 <header class="bq-hero" id="top">
   <div class="txt">
-    <span class="bq-eyebrow">قراءة تحليلية لنتائج تقييم القيادة التعليمية</span>
+    <span class="bq-eyebrow">قراءة تحليلية تفاعلية · برنامج القيادات الواعدة</span>
     <h1>بصمة القائد</h1>
+    <p class="bq-who">نتائج تقييم القيادة التعليمية لـ <b>أُنيس محمد مدخلي</b></p>
     <p class="lede" data-read lang="ar">ثلاث أدوات تقيس 14 جدارة قيادية، وكل رقم فيها يقارنك بقادة مدارس أدّوا التقييم نفسه. هذه الصفحة تجمعها في صورة واحدة وتشرح ما تعنيه.</p>
     <div class="bq-trio" id="trio">
       <div data-c="1"><span class="n" data-draw="val" data-source="tests" data-field="score" data-where="id=SJT">—</span><span class="l">الحكم الموقفي · خبير</span></div>
@@ -127,7 +146,6 @@ window.dash={colors:['#E07B5A','#D4CBBB','#B98A59','#97AD7A','#7FAEDF','#B27FA6'
       <div data-c="0"><span class="n" data-draw="val" data-source="tests" data-field="score" data-where="id=CBI">—</span><span class="l">المقابلة · متقدم</span></div>
     </div>
     <div class="bq-meta">
-      <span>إعداد: <b>أُنيس محمد هادي مدخلي</b></span>
       <span>مصدر البيانات: تقارير المعهد الوطني للتطوير المهني التعليمي</span>
       <span>تاريخ التقارير: 19 جمادى الآخرة 1448هـ</span>
     </div>
@@ -375,12 +393,15 @@ document.querySelectorAll('.bq [data-c]').forEach((e) => {
 });
 
 // ===== المحطات
+// خط المسار يمتلئ حتى عقدة المحطة الحالية
+window.bq.rail = (n) => document.querySelectorAll('.bq-steps').forEach((w) => { const s = w.querySelector('.bq-step[data-step="' + n + '"]'); if (s) w.style.setProperty('--rail', (s.offsetTop + s.offsetHeight / 2) + 'px'); });
 window.bq.box = (n) => n === 1 ? 'people' : n === 8 ? 'values' : n === 9 ? 'scale' : 'flower';
 window.bq.setStep = (n) => {
   if (window.bq.step === n) return;
   const prevBox = window.bq.box(window.bq.step);
   window.bq.step = n;
-  document.querySelectorAll('.bq-step').forEach((s) => s.classList.toggle('active', +s.getAttribute('data-step') === n));
+  document.querySelectorAll('.bq-step').forEach((s) => { const k = +s.getAttribute('data-step'); s.classList.toggle('active', k === n); s.classList.toggle('done', k < n); });
+  window.bq.rail(n);
   document.querySelectorAll('.bq-prog i').forEach((d, k) => d.classList.toggle('on', k < n));
   ['people', 'flower', 'values', 'scale'].forEach((b) => document.querySelectorAll('#box-' + b).forEach((x) => x.classList.toggle('off', b !== window.bq.box(n))));
   const box = window.bq.box(n);
@@ -388,6 +409,8 @@ window.bq.setStep = (n) => {
   if (box !== prevBox) { if (box === 'people') dash.draw('people'); if (box === 'values') dash.draw('valviz'); if (box === 'scale') { dash.draw('scaleviz'); dash.draw('comppeople'); } }
 };
 document.querySelectorAll('.bq-step[data-step="1"]').forEach((s) => s.classList.add('active'));
+window.bq.rail(1);
+window.addEventListener('resize', () => window.bq.rail(window.bq.step));
 if ('IntersectionObserver' in window) {
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) window.bq.setStep(+e.target.getAttribute('data-step')); }), {root: document, rootMargin: '-45% 0px -45% 0px', threshold: 0});
   document.querySelectorAll('.bq-step').forEach((s) => io.observe(s));
